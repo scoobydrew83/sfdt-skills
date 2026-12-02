@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-03T07:33:45.507Z",
+  "generatedAt": "2026-12-02T03:41:41.725Z",
   "skills": [
     {
       "name": "sf-apex-review",
@@ -10,7 +10,7 @@
       "files": [
         "SKILL.md"
       ],
-      "description": "Production-grade Apex code review for this Salesforce project. Catches SOQL/DML in loops, CRUD/FLS gaps, missing bulkification, hardcoded IDs, empty catches, stale API versions, deprecated testMethod, Trigger.oldMap omissions, Datetime/Date type mismatches, unbounded @AuraEnabled queries, null relationship traversals, Database.Stateful waste, global vs public misuse, constant expressions inside loops, and missing batch idempotency guards. Use whenever reviewing or writing any .cls or .trigger file, or when asked to audit, review, check, or security-scan any Apex code — even if the user does not explicitly say \"apex review\"."
+      "description": "Reviews Apex classes and triggers for production readiness and returns severity-tiered findings with a deploy-safe verdict. Checks SOQL/DML in loops, CRUD/FLS and sharing gaps, bulkification, hardcoded IDs, empty catches, stale API versions, trigger context misuse, unbounded @AuraEnabled queries, and batch idempotency. Use when reviewing or writing a .cls or .trigger file, or when asked to audit, review, or check Apex, including \"is this safe to deploy\". Not for tool-based static analysis (sf-pmd-scan), writing tests (sf-test), or a whole-project health report (sf-org-audit)."
     },
     {
       "name": "sf-data",
@@ -20,7 +20,7 @@
       "files": [
         "SKILL.md"
       ],
-      "description": "SOQL query writing, data export/import, bulk upsert/delete, and data management for this Salesforce project. Use whenever writing or reviewing any SOQL query, loading or extracting org data, seeding sandboxes, running anonymous Apex for data fixes, or when the user mentions CSV loads, tree exports, aggregate queries, or governor limits on queries."
+      "description": "Writes and reviews SOQL and manages Salesforce org data with the sf CLI: queries, aggregate queries, CSV import/export, bulk upsert and delete, tree exports for seeding, and anonymous Apex data fixes, with a confirmation step before destructive data changes. Use when writing or reviewing a SOQL query, loading or extracting org data, seeding sandboxes, or running anonymous Apex for data fixes, or when the user mentions CSV loads, tree exports, or query governor limits. Not for reviewing the surrounding Apex logic (sf-apex-review)."
     },
     {
       "name": "sf-deploy",
@@ -30,7 +30,7 @@
       "files": [
         "SKILL.md"
       ],
-      "description": "Salesforce CLI deployment skill for this project — deploy metadata to any org, retrieve metadata, validate, quick-deploy, and cancel stuck deploys. Use whenever the user wants to deploy, push, retrieve, validate, or promote Salesforce metadata, mentions package.xml or destructive changes, or asks \"how do I get this to the sandbox/production\" — even if they don't say \"deploy\"."
+      "description": "Deploys, validates, quick-deploys, retrieves, and cancels Salesforce metadata deployments with the sf CLI, with a confirmation gate before anything reaches a production org. Use when the user wants to deploy, retrieve, validate, or promote metadata to a sandbox or production, mentions package.xml or destructive changes, or asks \"how do I get this to the sandbox/production\", even without the word \"deploy\". Not for scratch-org source push/pull or org lifecycle (sf-scratch-org), or for running tests on their own (sf-test)."
     },
     {
       "name": "sf-flow-review",
@@ -40,7 +40,7 @@
       "files": [
         "SKILL.md"
       ],
-      "description": "Review Salesforce Flow metadata for best practices — fault paths, bulk safety, element naming, auto-layout, duplicate automation, and Flow vs Apex decision guidance. Use whenever reviewing, writing, or debugging any .flow-meta.xml file, or when the user asks about flows, record-triggered automation, process builder migration, or \"why is my flow failing\" — even if they don't say \"review\"."
+      "description": "Reviews Salesforce Flow metadata for fault paths, bulk safety, hardcoded IDs, element naming, auto-layout, duplicate automation, and Flow-vs-Apex fit. Use when reviewing, writing, or debugging a .flow-meta.xml file, or when the user asks about flows, record-triggered automation, migrating Process Builder or Workflow Rules, or \"why is my flow failing\". Not for Apex code review (sf-apex-review) or a whole-project automation inventory (sf-org-audit)."
     },
     {
       "name": "sf-lwc",
@@ -50,7 +50,7 @@
       "files": [
         "SKILL.md"
       ],
-      "description": "Lightning Web Component development guidance — component structure, wire adapters, event patterns, SLDS styling, accessibility, and common pitfalls. Use whenever creating, editing, or reviewing any file in an lwc/ bundle (.html template, .js controller, .js-meta.xml), or when the user mentions Lightning components, wire adapters, App Builder properties, or component events — even if they just say \"build me a component\"."
+      "description": "Guides Lightning Web Component development: bundle structure, wire adapters, event patterns, template rules, SLDS styling, accessibility, and common pitfalls. Use when creating, editing, or reviewing files in an lwc/ bundle (.html template, .js controller, .js-meta.xml), or when the user mentions Lightning Web Components, wire adapters, App Builder properties, or component events, including \\\"build me a Lightning component\\\". Not for Aura components or for the Apex controllers behind them (sf-apex-review)."
     },
     {
       "name": "sf-org-audit",
@@ -60,7 +60,7 @@
       "files": [
         "SKILL.md"
       ],
-      "description": "Full health audit of this Salesforce project — summarizes Apex class count, test coverage gaps, trigger patterns, flow inventory, LWC count, CI/CD status, and generates a prioritized remediation report. Use whenever the user asks for a health check, audit, project analysis, technical-debt assessment, or \"how bad is this org/codebase\" — anything that calls for a whole-project view rather than a single-file review."
+      "description": "Runs a whole-project health audit of a Salesforce DX codebase — Apex inventory, test coverage gaps, trigger patterns, flow inventory, LWC count, CI/CD status — and produces a prioritized remediation report, delegating deep dives to the review skills. Use when the user asks for a health check, audit, project analysis, technical-debt assessment, or \"how bad is this org/codebase\", where a whole-project view is needed. Not for reviewing a single class or flow (sf-apex-review, sf-flow-review)."
     },
     {
       "name": "sf-pmd-scan",
@@ -70,7 +70,7 @@
       "files": [
         "SKILL.md"
       ],
-      "description": "Run Salesforce Code Analyzer v5 (PMD + ESLint + Graph Engine) against this project, parse results, prioritize findings, and generate fix recommendations. Use whenever the user asks about static analysis, PMD, linting, code scanning, code quality gates, or CI quality checks for Apex/LWC — even if they just say \"scan my code\" or \"is my code clean\"."
+      "description": "Runs Salesforce Code Analyzer v5 (PMD, ESLint, Salesforce Graph Engine and its other engines) against a Salesforce DX project, prioritizes the findings, and recommends fixes and CI quality gates. Use when the user asks about static analysis, PMD, linting, code scanning, code quality gates, or CI quality checks for Apex or LWC, including \"scan my code\" or \"is my code clean\". Not for a hand review of specific Apex logic (sf-apex-review) or a whole-project health report (sf-org-audit)."
     },
     {
       "name": "sf-scratch-org",
@@ -80,7 +80,7 @@
       "files": [
         "SKILL.md"
       ],
-      "description": "Create and manage Salesforce scratch orgs — create, push source, pull changes, assign permsets, seed data, and manage lifecycle. Use whenever the user mentions scratch orgs, Dev Hub, spinning up a dev/test environment, source push/pull conflicts, or setting up local Salesforce DX development — even if they just say \"give me a fresh org\"."
+      "description": "Creates and manages Salesforce scratch orgs: create from a definition file, push and pull source with conflict handling, assign permission sets, seed basic data, and delete orgs. Use when the user mentions scratch orgs, Dev Hub, spinning up a dev or test environment, source push/pull conflicts, or setting up local Salesforce DX development, including \\\"give me a fresh org\\\". Not for deploying to sandboxes or production (sf-deploy) or larger data loads (sf-data)."
     },
     {
       "name": "sf-test",
@@ -90,7 +90,7 @@
       "files": [
         "SKILL.md"
       ],
-      "description": "Run Apex tests, analyze code coverage, find untested paths, and generate test classes for this Salesforce project. Use whenever writing or reviewing any @isTest class, running tests, investigating coverage gaps or test failures, or when the user asks \"why is coverage low\", \"write a test for this\", or mentions deployment test requirements."
+      "description": "Runs Apex tests, analyzes code coverage, finds untested paths, and writes test classes to a consistent standard. Use when writing or reviewing an @isTest class, running tests, investigating coverage gaps or test failures, asking \"why is coverage low\" or \"write a test for this\", or checking deployment test requirements. Not for deploying (sf-deploy) or reviewing production Apex logic (sf-apex-review)."
     },
     {
       "name": "sfdt-cli",
@@ -103,7 +103,7 @@
         "references/config.md",
         "references/development.md"
       ],
-      "description": "Guide for using AND contributing to the @sfdt/cli (Salesforce DevTools) CLI. Use when: (1) the user mentions sfdt commands, deployment, testing, Apex coverage, org drift, org health audits/monitoring, docs generation, or release manifests; (2) you see a .sfdt/ directory or sfdx-project.json and the user wants CLI-driven workflows; (3) the user says sfdt should/could support something, wants to add a command, extend config, or suggests sfdt can help with a task — this means implementing the feature in the CLI itself."
+      "description": "Explains how to use and extend the @sfdt/cli (Salesforce DevTools) command-line tool: its commands, config system, SFDT_ environment variables, and development workflow. Use when the user mentions sfdt or its commands, a .sfdt/ directory is present and the user wants sfdt-driven workflows (smart deploys, drift, monitoring, docs generation, release manifests), or the user wants sfdt to support something new — which means implementing it in the CLI. For general deploy, test, or audit guidance without sfdt, the sf-* skills own those jobs."
     }
   ]
 }
