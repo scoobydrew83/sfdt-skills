@@ -1,17 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T18:57:13.395Z",
+  "generatedAt": "2026-12-30T03:11:53.852Z",
   "skills": [
-    {
-      "name": "sf-apex-review",
-      "path": "skills/sf-apex-review/SKILL.md",
-      "folderPath": "skills/sf-apex-review",
-      "category": "salesforce",
-      "files": [
-        "SKILL.md"
-      ],
-      "description": "Reviews Apex classes and triggers for production readiness and returns severity-tiered findings with a deploy-safe verdict. Checks SOQL/DML in loops, CRUD/FLS and sharing gaps, bulkification, hardcoded IDs, empty catches, stale API versions, trigger context misuse, unbounded @AuraEnabled queries, and batch idempotency. Use when reviewing or writing a .cls or .trigger file, or when asked to audit, review, or check Apex, including \"is this safe to deploy\". Not for tool-based static analysis (sf-pmd-scan), writing tests (sf-test), or a whole-project health report (sf-org-audit)."
-    },
     {
       "name": "sf-data",
       "path": "skills/sf-data/SKILL.md",
@@ -41,16 +31,6 @@
         "SKILL.md"
       ],
       "description": "Reviews Salesforce Flow metadata for fault paths, bulk safety, hardcoded IDs, element naming, auto-layout, duplicate automation, and Flow-vs-Apex fit. Use when reviewing, writing, or debugging a .flow-meta.xml file, or when the user asks about flows, record-triggered automation, migrating Process Builder or Workflow Rules, or \"why is my flow failing\". Not for Apex code review or a whole-project automation inventory (sf-org-audit)."
-    },
-    {
-      "name": "sf-lwc",
-      "path": "skills/sf-lwc/SKILL.md",
-      "folderPath": "skills/sf-lwc",
-      "category": "salesforce",
-      "files": [
-        "SKILL.md"
-      ],
-      "description": "Guides Lightning Web Component development: bundle structure, wire adapters, event patterns, template rules, SLDS styling, accessibility, and common pitfalls. Use when creating, editing, or reviewing files in an lwc/ bundle (.html template, .js controller, .js-meta.xml), or when the user mentions Lightning Web Components, wire adapters, App Builder properties, or component events, including \"build me a Lightning component\". Not for Aura components or for reviewing the Apex controllers behind them."
     },
     {
       "name": "sf-org-audit",
